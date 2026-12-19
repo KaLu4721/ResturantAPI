@@ -11,6 +11,10 @@ public interface IMenuItemRepository
     Task<MenuItem?> GetByIdReadOnlyAsync(int id, CancellationToken cancellationToken);
     Task<List<MenuItem>> GetAllAsync(CancellationToken cancellationToken);
 
+    Task<List<MenuItem>> GetByIdsAsync(List<int> ids, CancellationToken cancellationToken);
+
+    Task<bool> IsUsedInReservationsAsync(int menuItemId, CancellationToken cancellationToken);
+
     void Add(MenuItem menuItem);
     void Remove(MenuItem menuItem);
 }

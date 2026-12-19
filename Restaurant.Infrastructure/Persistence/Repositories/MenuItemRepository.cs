@@ -33,6 +33,19 @@ public class MenuItemRepository : IMenuItemRepository
             .ToListAsync(cancellationToken);
     }
 
+    public Task<List<MenuItem>> GetByIdsAsync(List<int> ids, CancellationToken cancellationToken)
+    {
+        return _context.MenuItems
+            .AsNoTracking()
+            .Where(m => ids.Contains(m.Id))
+            .ToListAsync(cancellationToken);
+    }
+
+    public Task<bool> IsUsedInReservationsAsync(int menuItemId, CancellationToken cancellationToken)
+    {
+        return _context.ReservationItems.AnyAsync(ri => ri.MenuItemId == menuItemId, cancellationToken);
+    }
+
     public void Add(MenuItem menuItem)
     {
         _context.MenuItems.Add(menuItem);
