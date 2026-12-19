@@ -137,23 +137,6 @@ namespace Restaurant.Infrastructure.Migrations
                         .HasFilter("[NormalizedUserName] IS NOT NULL");
 
                     b.ToTable("AspNetUsers", (string)null);
-
-                    b.HasData(
-                        new
-                        {
-                            Id = "11111111-1111-1111-1111-111111111111",
-                            AccessFailedCount = 0,
-                            ConcurrencyStamp = "8f3a1c2e-0000-0000-0000-000000000002",
-                            Email = "test@restoran.local",
-                            EmailConfirmed = false,
-                            LockoutEnabled = false,
-                            NormalizedEmail = "TEST@RESTORAN.LOCAL",
-                            NormalizedUserName = "TEST@RESTORAN.LOCAL",
-                            PhoneNumberConfirmed = false,
-                            SecurityStamp = "8f3a1c2e-0000-0000-0000-000000000001",
-                            TwoFactorEnabled = false,
-                            UserName = "test@restoran.local"
-                        });
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<string>", b =>

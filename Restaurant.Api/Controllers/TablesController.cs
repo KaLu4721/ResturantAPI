@@ -1,5 +1,7 @@
 using MediatR;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Restaurant.Application.Common;
 using Restaurant.Application.Tables;
 
 namespace Restaurant.Api.Controllers;
@@ -28,6 +30,7 @@ public class TablesController : ControllerBase
     }
 
     [HttpPost]
+    [Authorize(Roles = Roles.Admin)]
     public async Task<ActionResult<TableDto>> Create(CreateTableCommand command, CancellationToken cancellationToken)
     {
         var table = await _sender.Send(command, cancellationToken);
@@ -37,6 +40,7 @@ public class TablesController : ControllerBase
     }
 
     [HttpPut("{id:int}")]
+    [Authorize(Roles = Roles.Admin)]
     public async Task<IActionResult> Update(int id, UpdateTableCommand command, CancellationToken cancellationToken)
     {
         // Id iz rute ima prednost nad Id-jem iz tela.
@@ -45,6 +49,7 @@ public class TablesController : ControllerBase
     }
 
     [HttpDelete("{id:int}")]
+    [Authorize(Roles = Roles.Admin)]
     public async Task<IActionResult> Delete(int id, CancellationToken cancellationToken)
     {
         await _sender.Send(new DeleteTableCommand(id), cancellationToken);

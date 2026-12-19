@@ -1,9 +1,11 @@
 using MediatR;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Restaurant.Application.Reservations;
 
 namespace Restaurant.Api.Controllers;
 
+[Authorize]
 [ApiController]
 [Route("api/reservations")]
 public class ReservationsController : ControllerBase

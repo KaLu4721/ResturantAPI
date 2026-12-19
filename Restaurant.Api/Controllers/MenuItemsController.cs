@@ -1,5 +1,7 @@
 using MediatR;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Restaurant.Application.Common;
 using Restaurant.Application.MenuItems;
 
 namespace Restaurant.Api.Controllers;
@@ -28,6 +30,7 @@ public class MenuItemsController : ControllerBase
     }
 
     [HttpPost]
+    [Authorize(Roles = Roles.Admin)]
     public async Task<ActionResult<MenuItemDto>> Create(CreateMenuItemCommand command, CancellationToken cancellationToken)
     {
         var menuItem = await _sender.Send(command, cancellationToken);
@@ -35,6 +38,7 @@ public class MenuItemsController : ControllerBase
     }
 
     [HttpPut("{id:int}")]
+    [Authorize(Roles = Roles.Admin)]
     public async Task<IActionResult> Update(int id, UpdateMenuItemCommand command, CancellationToken cancellationToken)
     {
         await _sender.Send(command with { Id = id }, cancellationToken);
@@ -42,6 +46,7 @@ public class MenuItemsController : ControllerBase
     }
 
     [HttpDelete("{id:int}")]
+    [Authorize(Roles = Roles.Admin)]
     public async Task<IActionResult> Delete(int id, CancellationToken cancellationToken)
     {
         await _sender.Send(new DeleteMenuItemCommand(id), cancellationToken);

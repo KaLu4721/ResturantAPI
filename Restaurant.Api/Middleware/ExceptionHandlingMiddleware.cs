@@ -41,6 +41,12 @@ public class ExceptionHandlingMiddleware
                 Status = StatusCodes.Status400BadRequest,
                 Title = "Zahtev nije ispravan."
             },
+            UnauthorizedException => new ProblemDetails
+            {
+                Status = StatusCodes.Status401Unauthorized,
+                Title = "Prijava nije uspela.",
+                Detail = exception.Message
+            },
             NotFoundException => new ProblemDetails
             {
                 Status = StatusCodes.Status404NotFound,
