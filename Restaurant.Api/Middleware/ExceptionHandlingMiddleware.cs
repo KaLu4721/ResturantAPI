@@ -65,6 +65,12 @@ public class ExceptionHandlingMiddleware
                 Title = "Konflikt.",
                 Detail = exception.Message
             },
+            ModelUnavailableException => new ProblemDetails
+            {
+                Status = StatusCodes.Status503ServiceUnavailable,
+                Title = "Servis nije dostupan.",
+                Detail = exception.Message
+            },
             // Neočekivana greška: detalje upisujemo u log, a klijentu ih ne šaljemo.
             _ => new ProblemDetails
             {

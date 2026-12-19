@@ -2,8 +2,11 @@ using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Restaurant.Application.Reservations;
+using Restaurant.Application.Reservations.FromText;
 
 namespace Restaurant.Api.Controllers;
+
+public record ReservationTextRequest(string? Text);
 
 [Authorize]
 [ApiController]
@@ -33,6 +36,17 @@ public class ReservationsController : ControllerBase
     public async Task<ActionResult<ReservationDto>> Create(CreateReservationCommand command, CancellationToken cancellationToken)
     {
         var reservation = await _sender.Send(command, cancellationToken);
+        return CreatedAtAction(nameof(GetById), new { id = reservation.Id }, reservation);
+    }
+
+    // Isti ishod kao Create, samo što podatke iz teksta izdvaja jezički model.
+    [HttpPost("from-text")]
+    public async Task<ActionResult<ReservationDto>> CreateFromText(
+        ReservationTextRequest request,
+        [FromQuery] string? mode,
+        CancellationToken cancellationToken)
+    {
+        var reservation = await _sender.Send(new CreateReservationFromTextCommand(request.Text, mode), cancellationToken);
         return CreatedAtAction(nameof(GetById), new { id = reservation.Id }, reservation);
     }
 

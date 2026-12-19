@@ -3,12 +3,16 @@ using FluentValidation;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.AI;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi;
+using OllamaSharp;
 using Restaurant.Api.Middleware;
 using Restaurant.Api.Services;
 using Restaurant.Application.Common.Behaviors;
 using Restaurant.Application.Interfaces;
+using Restaurant.Application.Reservations.FromText;
+using Restaurant.Infrastructure.Ai;
 using Restaurant.Infrastructure.Identity;
 using Restaurant.Infrastructure.Persistence;
 using Restaurant.Infrastructure.Persistence.Repositories;
@@ -80,6 +84,12 @@ builder.Services.AddAuthorization();
 
 // Sistemski sat. Validator i handleri ga dobijaju kroz DI, pa merenje može da podmetne fiksirano vreme.
 builder.Services.AddSingleton(TimeProvider.System);
+
+// Model radi lokalno, preko Ollame. Ostatak koda zna samo za IChatClient.
+builder.Services.AddSingleton<IChatClient>(new OllamaApiClient(
+    new Uri(builder.Configuration["Ollama:Url"]!),
+    builder.Configuration["Ollama:Model"]!));
+builder.Services.AddKeyedScoped<IReservationParser, PromptReservationParser>(ParserModes.Prompt);
 
 // MediatR pronalazi sve handlere u Application projektu.
 // ValidationBehavior se ubacuje ispred svakog handlera.

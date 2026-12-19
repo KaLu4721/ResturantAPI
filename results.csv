@@ -1,0 +1,91 @@
+﻿Approach,TextNumber,Repetition,RawResponse,Parsed,Valid,Correct,DurationMs,Model
+prompt,1,1,"{
+  ""GuestName"": ""Marko"",
+  ""PartySize"": 4,
+  ""Date"": ""2026-12-20"",
+  ""Time"": ""20:00""
+}",True,True,False,4529,qwen2.5:7b
+prompt,1,2,"{
+  ""GuestName"": ""Marko"",
+  ""PartySize"": 4,
+  ""Date"": ""2026-12-20"",
+  ""Time"": ""20:00""
+}",True,True,False,3777,qwen2.5:7b
+prompt,1,3,"{
+  ""GuestName"": ""Marko"",
+  ""PartySize"": 4,
+  ""Date"": ""2026-12-20"",
+  ""Time"": ""20:00""
+}",True,True,False,3794,qwen2.5:7b
+prompt,2,1,"{
+  ""GuestName"": ""Jelena"",
+  ""PartySize"": 2,
+  ""Date"": ""2026-12-17"",
+  ""Time"": ""19:30""
+}",True,True,True,4291,qwen2.5:7b
+prompt,2,2,"{
+  ""GuestName"": ""Jelena"",
+  ""PartySize"": 2,
+  ""Date"": ""2026-12-17"",
+  ""Time"": ""19:30""
+}",True,True,True,3870,qwen2.5:7b
+prompt,2,3,"{
+  ""GuestName"": ""Jelena"",
+  ""PartySize"": 2,
+  ""Date"": ""2026-12-17"",
+  ""Time"": ""19:30""
+}",True,True,True,3691,qwen2.5:7b
+prompt,3,1,"{
+  ""GuestName"": null,
+  ""PartySize"": 6,
+  ""Date"": ""2026-12-20"",
+  ""Time"": ""18:00""
+}",True,False,False,4470,qwen2.5:7b
+prompt,3,2,"{
+  ""GuestName"": null,
+  ""PartySize"": 6,
+  ""Date"": ""2026-12-20"",
+  ""Time"": ""18:00""
+}",True,False,False,3460,qwen2.5:7b
+prompt,3,3,"{
+  ""GuestName"": null,
+  ""PartySize"": 6,
+  ""Date"": ""2026-12-20"",
+  ""Time"": ""18:00""
+}",True,False,False,3448,qwen2.5:7b
+prompt,4,1,"{
+  ""GuestName"": ""Ana"",
+  ""PartySize"": null,
+  ""Date"": ""2026-12-19"",
+  ""Time"": ""21:00""
+}",True,False,True,3841,qwen2.5:7b
+prompt,4,2,"{
+  ""GuestName"": ""Ana"",
+  ""PartySize"": null,
+  ""Date"": ""2026-12-19"",
+  ""Time"": ""21:00""
+}",True,False,True,3460,qwen2.5:7b
+prompt,4,3,"{
+  ""GuestName"": ""Ana"",
+  ""PartySize"": null,
+  ""Date"": ""2026-12-19"",
+  ""Time"": ""21:00""
+}",True,False,True,3459,qwen2.5:7b
+prompt,5,1,"{
+  ""GuestName"": ""Nikola"",
+  ""PartySize"": 3,
+  ""Date"": ""2026-02-29"",
+  ""Time"": ""20:00""
+}",True,False,False,4051,qwen2.5:7b
+prompt,5,2,"{
+  ""GuestName"": ""Nikola"",
+  ""PartySize"": 3,
+  ""Date"": ""2026-02-29"",
+  ""Time"": ""20:00""
+}",True,False,False,3686,qwen2.5:7b
+prompt,5,3,"{
+  ""GuestName"": ""Nikola"",
+  ""PartySize"": 3,
+  ""Date"": ""2026-02-29"",
+  ""Time"": ""20:00""
+}",True,False,False,3692,qwen2.5:7b
