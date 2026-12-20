@@ -17,8 +17,8 @@ public class CreateReservationFromTextCommandValidator : AbstractValidator<Creat
             .MaximumLength(500).WithMessage("Tekst može imati najviše 500 znakova.");
 
         RuleFor(x => x.Mode)
-            .Must(mode => mode is ParserModes.Prompt)
-            .WithMessage($"Parametar mode mora biti '{ParserModes.Prompt}'.");
+            .Must(mode => mode is ParserModes.Prompt or ParserModes.Structured)
+            .WithMessage($"Parametar mode mora biti '{ParserModes.Prompt}' ili '{ParserModes.Structured}'.");
     }
 }
 

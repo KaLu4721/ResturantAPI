@@ -4,4 +4,5 @@ namespace Restaurant.Application.Reservations.FromText;
 public static class ParserModes
 {
     public const string Prompt = "prompt";
+    public const string Structured = "structured";
 }

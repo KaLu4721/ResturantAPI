@@ -90,6 +90,7 @@ builder.Services.AddSingleton<IChatClient>(new OllamaApiClient(
     new Uri(builder.Configuration["Ollama:Url"]!),
     builder.Configuration["Ollama:Model"]!));
 builder.Services.AddKeyedScoped<IReservationParser, PromptReservationParser>(ParserModes.Prompt);
+builder.Services.AddKeyedScoped<IReservationParser, StructuredReservationParser>(ParserModes.Structured);
 
 // MediatR pronalazi sve handlere u Application projektu.
 // ValidationBehavior se ubacuje ispred svakog handlera.
