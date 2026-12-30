@@ -6,6 +6,10 @@ ASP.NET Core Web API for a restaurant: tables, menu and reservations, with JWT a
 
 A local language model (`qwen2.5:7b` running on Ollama) extracts the name, party size, date and time. The extracted data becomes the same command as a regular request and goes through the same validation and business rules.
 
+![Swagger: a sentence from a guest becomes a reservation](docs/reservation-from-text.png)
+
+*The guest text in the screenshot means: "Hello, this is Milica, we need a table for 5 people on December 29 at 7 PM." The authorization header is removed from the image.*
+
 Student project for the Advanced .NET Technologies course at the Faculty of Organizational Sciences (FON), University of Belgrade.
 
 **Tech stack:** .NET 10, ASP.NET Core, EF Core, SQL Server, MediatR, FluentValidation, ASP.NET Core Identity, JWT, Microsoft.Extensions.AI, Ollama, Swagger
